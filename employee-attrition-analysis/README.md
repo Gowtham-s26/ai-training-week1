@@ -1,19 +1,21 @@
 # IBM HR Analytics — Employee Attrition Analysis
 
 ## Project Overview
-Exploratory data analysis project investigating key drivers of employee attrition using the IBM HR Analytics Employee Attrition & Performance dataset.
-
-## Dataset
-- **File:** `data/WA_Fn-UseC_-HR-Employee-Attrition.csv`
-- **Size:** 1,470 employee records across 35 features (demographics, compensation, tenure, job satisfaction, and attrition status)
+End-to-end exploratory data analysis investigating key drivers of employee attrition (1,470 employees, 16.12% baseline attrition rate) across compensation, overtime workload, tenure, and departments.
 
 ## Project Structure
-- `data/` — Raw IBM HR Analytics CSV dataset
-- `notebooks/01_data_kickoff.ipynb` — Initial data loading, shape/info/describe summary, missing/duplicate checks, and 5 business questions
-
-## Business Questions
-1. Which department and job role experience the highest employee attrition rate?
-2. How does monthly income compare between employees who left and those who stayed across different job levels?
-3. Does working overtime significantly increase the likelihood of employee attrition?
-4. How do years at the company and years since last promotion correlate with employee turnover?
-5. Which age groups and commute distances show the highest rates of attrition?
+```text
+employee-attrition-analysis/
+├── data/
+│   ├── WA_Fn-UseC_-HR-Employee-Attrition.csv   # Raw dataset
+│   └── clean_data.csv                          # Cleaned & validated dataset
+├── notebooks/
+│   ├── 01_data_kickoff.ipynb                   # Initial inspection & business questions
+│   ├── 02_data_cleaning.ipynb                  # Missing value, type, duplicate & outlier handling
+│   ├── 03_exploratory_analysis.ipynb           # Summary stats, groupby, correlations & budget merge
+│   └── 04_visualisations.ipynb                 # 5 core charts & one-page executive summary
+├── reports/
+│   ├── figures/                                # Exported high-resolution PNG charts
+│   └── attrition_report.html                   # Exported HTML report (via nbconvert)
+├── requirements.txt                            # Python dependencies
+└── README.md                                   # Project documentation & setup guide
